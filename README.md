@@ -1,5 +1,8 @@
 # Our Download Manager
 
+[![Desktop builds](https://github.com/Emadhamy/our-download-manager/actions/workflows/desktop.yml/badge.svg)](https://github.com/Emadhamy/our-download-manager/actions/workflows/desktop.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
 A modern, open-source download manager built with **Rust** (engine) and **Flutter** (UI),
 supporting Android, Windows, macOS, and Linux.
 
