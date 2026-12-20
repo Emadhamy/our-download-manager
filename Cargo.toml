@@ -1,0 +1,123 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/odm-core",
+    "crates/odm-engine",
+    "crates/odm-db",
+    "crates/odm-torrent",
+    "crates/odm-debrid",
+    "crates/odm-cli",
+    "crates/odm-bridge",
+]
+exclude = ["mobile/flutter_app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+authors = ["Our Download Manager Team"]
+publish = false
+
+[workspace.dependencies]
+# Core crates (path dependencies)
+odm-core = { path = "crates/odm-core" }
+odm-db = { path = "crates/odm-db" }
+odm-engine = { path = "crates/odm-engine" }
+odm-debrid = { path = "crates/odm-debrid" }
+odm-torrent = { path = "crates/odm-torrent" }
+
+# Network: reqwest + rustls (HTTP/1.1, HTTP/2, HTTP/3 over QUIC).
+# HTTP/3 is marked "unstable" by reqwest and needs `--cfg reqwest_unstable`,
+# which is set in `.cargo/config.toml` for this workspace.
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "http3", "stream", "cookies", "gzip", "brotli", "zstd", "deflate", "socks"] }
+webpki-roots = "1.0"
+# Bundled Mozilla roots (DER) — fallback trust store when the OS store cannot be
+# read. Needed because reqwest 0.13's platform verifier panics on Android unless
+# the JVM side is initialised; see crates/odm-engine/src/tls.rs.
+webpki-root-certs = "1.0"
+# Reads the operating system's certificate store (Windows/macOS/Linux).
+rustls-native-certs = "0.8"
+# Already in the tree via reqwest (same version); used to sanity-check root
+# certificates before handing them to reqwest.
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs"] }
+
+# FTP / FTPS (explicit AUTH TLS) with pure-Rust rustls — no OpenSSL.
+suppaftp = { version = "13.1", default-features = false, features = ["tokio", "tokio-rustls-aws-lc-rs", "rustls-aws-lc-rs"] }
+
+# BitTorrent (pure Rust with rustls)
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+tokio-util = "0.7"
+bytes = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database: rusqlite (as chosen by user)
+rusqlite = { version = "0.31", features = ["bundled", "chrono"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+indicatif = "0.17"
+rpassword = "7"
+
+# Flutter binding layer: code generation runs via
+# `cargo install flutter_rust_bridge_codegen` (see crates/odm-bridge/README.md).
+# The `flutter_rust_bridge` runtime dependency is pinned exactly (=2.13.0)
+# inside crates/odm-bridge/Cargo.toml — the generator requires an exact
+# version match with the codegen tool, so it is not a workspace dependency.
+
+# Error handling
+thiserror = "2"
+
+# UUID
+uuid = { version = "1", features = ["v4"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# URLs
+url = { version = "2", features = ["serde"] }
+percent-encoding = "2"
+
+# Hashing (checksums)
+sha2 = "0.11"
+md-5 = "0.11"
+sha1 = "0.11"
+crc32fast = "1.5"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Local file encryption (AES-256-CTR + iterated SHA-256 key derivation)
+aes = "0.8"
+cipher = { version = "0.4", features = ["std"] }
+generic-array = "0.14"
+zeroize = "1"
+rand = "0.8"
+
+# Configuration
+toml = "0.8"
+dirs = "5"
+
+# Lints
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+
+[profile.dev]
+opt-level = 1

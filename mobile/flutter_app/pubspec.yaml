@@ -1,0 +1,41 @@
+name: odm_app
+description: "Our Download Manager — Flutter app (engine is Rust via Flutter Rust Bridge)"
+publish_to: "none"
+version: 0.0.1+12
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Flutter 3.47+ deprecates `package:flutter/material.dart` in favour of the
+  # official `material_ui` package (a drop-in replacement: it re-exports
+  # `flutter/widgets.dart` + every Material component). Used app-wide so
+  # `flutter analyze` stays clean on this toolchain.
+  material_ui: ^1.14.0
+  # Must match the Rust crate version in crates/odm-bridge/Cargo.toml
+  # and the flutter_rust_bridge_codegen version used for generation.
+  flutter_rust_bridge: 2.13.0
+  # The generated bridge DTOs use freezed sealed classes
+  # (BridgeEvent, BridgeSchedule, …) — annotations must resolve in-app.
+  freezed_annotation: ^3.1.0
+  # Desktop multi-window host (Linux/Windows/macOS): one shared engine and
+  # isolate for the main window + the always-on-top floating download badge.
+  multiview_desktop: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Regenerate lib/bridge/dto.freezed.dart in-place after re-running codegen:
+  #   dart run build_runner build --force-jit
+  freezed: ^4.0.3
+  build_runner: ^2.17.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Generated translations for the 87 supported languages (Arabic and
+    # English are embedded in lib/l10n/odm_strings.dart).
+    - assets/i18n/

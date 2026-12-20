@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Public storage (Download/ODM, user-picked folders) -->
+    <external-path name="external" path="." />
+    <!-- App-specific external folder used before "All files access" is granted -->
+    <external-files-path name="app_external" path="." />
+    <files-path name="app_files" path="." />
+</paths>

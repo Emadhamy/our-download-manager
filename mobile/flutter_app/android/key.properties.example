@@ -1,0 +1,22 @@
+# Release signing for ODM (Our Download Manager).
+#
+# 1. Copy this file to `key.properties` in the same folder (android/).
+# 2. Fill in your own values. `key.properties` is ignored by git and must
+#    never be committed or shared.
+# 3. `storeFile` may be an absolute path, or a path relative to this
+#    `android/` folder. Keep the .jks file outside the repository.
+#
+# While `key.properties` is absent, release builds keep using the debug key
+# (the pipeline stays usable). Once present and complete, release APKs are
+# signed with this keystore.
+#
+# NOTE: the key is the app's identity. Losing the .jks or its passwords means
+# you can never update the published app again — keep a safe backup.
+# Switching from the current debug signature to this key requires uninstalling
+# the installed app once (signature mismatch). Downloaded files stay on disk,
+# but the app's settings and download list are lost.
+
+storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=REPLACE_WITH_KEY_ALIAS
+storeFile=/absolute/path/to/my-release-key.jks

@@ -1,0 +1,71 @@
+# Rust
+/target/
+/target-gnu/
+/testfile.bin
+/dist/
+/**/*.rs.bak
+
+# Flutter
+.mobile_tool/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/app/key.properties
+**/android/key.properties
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flther/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/groupContainers/
+**/ios/Flutter/plug_ins.dart
+**/ios/Flutter/plugin_cache/
+**/ios/Flutter/modules/
+**/ios/Flutter/*.xcodeproj/
+**/ios/Flutter/xcuserdata/
+**/ios/Flutter/GeneratedPluginRegistrant.*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+
+# Directories created by CD/DVD burning utilities
+.fseventsd
+
+# Android
+# Built from crates/odm-bridge by scripts/build-apk.sh
+**/android/app/src/main/jniLibs/arm64-v8a/libodm_bridge.so
+# Custom media binaries in jniLibs (see scripts/android-media/README.md) are tracked.
+**/android/app/build/
+**/android/app/intermediates/
+**/android/app/key.properties
+**/android/keystore.properties
+
+# iOS
+**/ios/Pods/
+**/ios/.symlinks/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.kotlin/
+**/.kotlin/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

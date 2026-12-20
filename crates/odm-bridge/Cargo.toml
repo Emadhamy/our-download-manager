@@ -1,0 +1,31 @@
+[package]
+name = "odm-bridge"
+description = "Flutter Rust Bridge binding layer for Our Download Manager"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+# rlib for Rust consumers, cdylib so Dart/Flutter can load it via FFI.
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+odm-core = { workspace = true }
+odm-db = { workspace = true }
+odm-engine = { workspace = true }
+odm-debrid = { workspace = true }
+flutter_rust_bridge = "=2.13.0"
+thiserror = { workspace = true }
+tokio = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+dirs = { workspace = true }
+url = { workspace = true }
+
+[lints]
+workspace = true

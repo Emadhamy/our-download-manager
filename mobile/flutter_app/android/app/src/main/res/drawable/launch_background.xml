@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Branded launch background: matches the app's light theme so the jump
+     from the splash screen to the first Flutter frame is seamless. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/odm_launch_background" />
+</layer-list>

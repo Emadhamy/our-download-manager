@@ -1,0 +1,95 @@
+name: Desktop builds
+
+# Builds Our Download Manager for Linux, Windows and macOS with the Rust
+# engine (odm-bridge) bundled, and uploads the archives as workflow artifacts.
+# Manual runs: Actions → "Desktop builds" → Run workflow.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.cargo/**'
+      - 'mobile/flutter_app/lib/**'
+      - 'mobile/flutter_app/assets/**'
+      - 'mobile/flutter_app/pubspec.yaml'
+      - 'mobile/flutter_app/pubspec.lock'
+      - 'mobile/flutter_app/linux/**'
+      - 'mobile/flutter_app/windows/**'
+      - 'mobile/flutter_app/macos/**'
+      - 'scripts/build-desktop.sh'
+      - '.github/workflows/desktop.yml'
+  pull_request:
+    paths:
+      - 'crates/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.cargo/**'
+      - 'mobile/flutter_app/lib/**'
+      - 'mobile/flutter_app/assets/**'
+      - 'mobile/flutter_app/pubspec.yaml'
+      - 'mobile/flutter_app/pubspec.lock'
+      - 'mobile/flutter_app/linux/**'
+      - 'mobile/flutter_app/windows/**'
+      - 'mobile/flutter_app/macos/**'
+      - 'scripts/build-desktop.sh'
+      - '.github/workflows/desktop.yml'
+
+jobs:
+  desktop:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux
+          - os: windows-latest
+            target: windows
+          - os: macos-latest
+            target: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libstdc++-12-dev libx11-dev
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: '. -> target'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Enable desktop targets
+        run: |
+          flutter config --enable-linux-desktop --enable-windows-desktop --enable-macos-desktop
+
+      - name: Build desktop bundle
+        shell: bash
+        run: sh scripts/build-desktop.sh ${{ matrix.target }}
+
+      - name: Upload desktop archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: odm-${{ matrix.target }}
+          path: dist/odm-${{ matrix.target }}-*
+          if-no-files-found: error

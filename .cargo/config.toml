@@ -1,0 +1,10 @@
+# reqwest's HTTP/3 support is still behind an "unstable" cfg gate.
+# Without this flag the `http3` feature fails with a compile_error!.
+[build]
+rustflags = ["--cfg", "reqwest_unstable"]
+
+# NOTE: the glibc cross-build for the Dart FFI smoke test does NOT use cargo
+# config here — the host rustc was built from a source tarball and rejects the
+# official dist rust-std (E0514 metadata mismatch). Instead the whole official
+# toolchain runs inside the proot Ubuntu container; see scripts/build-gnu.sh
+# and crates/odm-bridge/README.md.
