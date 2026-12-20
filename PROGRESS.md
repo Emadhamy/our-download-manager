@@ -1656,6 +1656,14 @@ HTTP/3 مع إيقاف مؤقت عند 9 MB ثم استكمال — sha256 مط�
 - **`.gitattributes`**: توحيد نهايات الأسطر (LF) ووسم الصور/الوسائط كثنائيات.
 - **CI**: أول push شغّل «Desktop builds» (Linux + Windows + macOS) تلقائيًا؛
   أُضيفت `libx11-dev` لمتطلبات لينكس، وأُضيف شعار حالة البناء إلى `README.md`.
+- **نتيجة البناء على GitHub Actions (التشغيل `50642845149`)**:
+  - ✅ **Linux**: نجح — `odm-linux` (28.3 MB).
+  - ✅ **Windows**: نجح — `odm-windows` (18.0 MB).
+  - ✅ **macOS**: نجح — `odm-macos` (26.2 MB).
+  - إصلاح لازم من التشغيل الأول (`50641638650`): كان أرشيف ماك يُنتج
+    `dist/odm-macos.zip` بينما سير العمل يرفع `dist/odm-macos-*`؛ صار الاسم
+    `dist/odm-macos-<arch>.zip` (التزام `3c90327`). وتمت ترقية
+    `actions/checkout` و`actions/upload-artifact` إلى `v5` (Node 24).
 
 ---
 
