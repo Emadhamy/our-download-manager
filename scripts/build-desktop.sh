@@ -20,7 +20,7 @@
 # Output:
 #   Linux   build/linux/<arch>/release/bundle  + dist/odm-linux-<arch>.tar.gz
 #   Windows build/windows/x64/runner/Release   + dist/odm-windows-x64.zip
-#   macOS   build/macos/Build/Products/Release/odm_app.app + dist/odm-macos.zip
+#   macOS   build/macos/Build/Products/Release/odm_app.app + dist/odm-macos-<arch>.zip
 set -e
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -107,7 +107,7 @@ case "$TARGET" in
     # Ad-hoc sign the bundle so Gatekeeper lets a local build run on Apple
     # Silicon (replace `-` with a Developer ID for distribution).
     codesign --force --deep --sign - "$OUT" >/dev/null 2>&1 || true
-    ARCHIVE="$ROOT/dist/odm-macos.zip"
+    ARCHIVE="$ROOT/dist/odm-macos-$(uname -m).zip"
     if command -v ditto >/dev/null 2>&1; then
       ditto -c -k --keepParent "$OUT" "$ARCHIVE"
     else
