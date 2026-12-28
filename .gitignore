@@ -3,6 +3,7 @@
 /target-gnu/
 /testfile.bin
 /dist/
+/package/
 /**/*.rs.bak
 
 # Flutter

@@ -6,6 +6,26 @@
 A modern, open-source download manager built with **Rust** (engine) and **Flutter** (UI),
 supporting Android, Windows, macOS, and Linux.
 
+## 📦 تحميل الإصدار التجريبي (0.0.1 بيتا)
+
+| النظام | الملف | الرابط |
+|--------|-------|-------|
+| **لينكس** (ديبين / أوبنتو) | `.deb` | [أحدث إصدار](https://github.com/Emadhamy/our-download-manager/releases/latest) |
+| **ويندوز** | `.exe` | [أحدث إصدار](https://github.com/Emadhamy/our-download-manager/releases/latest) |
+| **ماك أو إس** | `.dmg` | [أحدث إصدار](https://github.com/Emadhamy/our-download-manager/releases/latest) |
+
+### تثبيت على لينكس (ديبين)
+```bash
+sudo dpkg -i odm-app_0.0.1_amd64.deb
+sudo apt-get install -f
+odm-app
+```
+
+> إصدار تجريبي (ب_version 0.0.1+12). قد تظهر بعض المشاكل، وسنكون ممتنين لإبلاغنا عبر
+> [إشعارات GitHub](https://github.com/Emadhamy/our-download-manager/issues).
+
+صفحة التجربة باللغة العربية: [ODM Trial Page](https://Emadhamy.github.io/our-download-manager/)
+
 ## 🎯 Design Goals
 
 - **Fast**: Multi-connection downloads with HTTP/1.1, HTTP/2, and HTTP/3 (QUIC)

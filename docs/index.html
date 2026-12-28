@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Download Manager — تجربة التحميل</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',Tahoma,'Cairo',sans-serif;direction:rtl;text-align:right;line-height:1.7;color:#222;max-width:1000px;margin:0 auto;padding:20px;background:#f5f7fa;}
+  header{background:#1a1a2e;color:#fff;padding:40px 20px;border-radius:16px;text-align:center;margin-bottom:30px;}
+  h1{font-size:2rem;margin-bottom:8px;}
+  .tagline{font-size:1.1rem;color:#bbb;}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:30px 0;}
+  .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-right:4px solid #6366f1;}
+  .card h3{margin-top:0;font-size:1rem;color:#4f46e5;}
+  .downloads{background:#fff;padding:24px;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.1);margin:40px 0;}
+  .btn{display:inline-block;padding:12px 20px;margin:6px;background:#6366f1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;border:none;cursor:pointer;}
+  .btn:hover{background:#4f46e5;}
+  .btn.secondary{background:#e2e8f0;color:#1e293b;}
+  .os{display:block;font-size:0.8rem;color:#64748b;margin-top:4px;}
+  .note{background:#fffbeb;border-left:4px solid #d97706;padding:16px;border-radius:8px;margin:30px 0;}
+  .screenshots{display:flex;gap:10px;overflow-x:auto;padding-bottom:20px;margin-bottom:30px;}
+  .screenshots img{border-radius:12px;width:240px;height:150px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,0.15);flex-shrink:0;}
+  .install-steps{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin:30px 0;}
+  .install-steps ol{padding-right:20px;text-align:right;}
+  footer{margin-top:50px;padding:20px;border-top:1px solid #cbd5e1;color:#64748b;text-align:center;font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Our Download Manager (ODM)</h1>
+  <p class="tagline">مدير تحميلات حديث متعدد المنصات — لينكس، ويندوز، ماك، وأندرويد</p>
+</header>
+
+<section class="features">
+  <div class="card">
+    <h3>⚡ تحميل متعدد الاتصالات</h3>
+    <p>يدعم 4، 8، 16، 32 اتصالاً متوازياً لتسريع الملفات الكبيرة مع الاستكمال عند الانقطاع.</p>
+  </div>
+  <div class="card">
+    <h3>🎬 تحميل الفيديو والصوت</h3>
+    <p>تحميل فيديوهات مع اختيار الجودة (حتى 4K) واستخراج الصوت بصيغ MP3 أو M4A.</p>
+  </div>
+  <div class="card">
+    <h3>📋 طوابير ومجدولة</h3>
+    <p>إنشاء طوابير تحميل مع جدولة بدء التشغيل وأفعال ما بعد الانتهاء.</p>
+  </div>
+  <div class="card">
+    <h3>🔐 تشفير اختياري</h3>
+    <p>تشفير ملفات التحميل بـ AES-256 عند الطلب فقط، مع الاحتفاظ بالمفتاح في الذاكرة.</p>
+  </div>
+  <div class="card">
+    <h3>🖥️ العلامة العائمة</h3>
+    <p>حبة زجاجية Always-on-Top تظهر فوق أي فيديو قيد التحميل للتحكم في التقدم والإيقاف والإلغاء.</p>
+  </div>
+  <div class="card">
+    <h3>🌍 واجهة عربية كاملة (RTL)</h3>
+    <p>دعم 87 لغة مع اتجاه RTL للغة العربية وتنسيق الأرقام والتاريخ مستقل عن اللغة.</p>
+  </div>
+</section>
+
+<section class="downloads">
+  <h2 style="margin-top:0">تحميل الإصدار التجريبي 0.0.1 بيتا</h2>
+  <p>اختر نظام التشغيل:</p>
+
+  <a href="https://github.com/Emadhamy/our-download-manager/releases/latest" class="btn">لينكس (.deb) — ديبين / أوبنتو</a>
+  <span class="os">حجم الملف: ~28 ميغا بايت</span>
+
+  <a href="https://github.com/Emadhamy/our-download-manager/releases/latest" class="btn secondary">ويندوز (.exe) — مثبت</a>
+  <span class="os">حجم الملف: ~18 ميغا بايت</span>
+
+  <a href="https://github.com/Emadhamy/our-download-manager/releases/latest" class="btn secondary">ماك أو إس (.dmg)</a>
+  <span class="os">حجم الملف: ~26 ميغا بايت</span>
+
+  <div class="note">
+    <strong>ملاحظة:</strong> هذا إصدار تجريبي (0.0.1+12). قد تظهر بعض المشاكل، وسنكون ممتنين لإبلاغنا عبر
+    <a href="https://github.com/Emadhamy/our-download-manager/issues">إشعارات GitHub</a>.
+  </div>
+</section>
+
+<section>
+  <h2>لقطات شاشة للواجهة</h2>
+  <div class="screenshots">
+    <img src="screenshots/main-downloads.png" alt="شاشة التحميلات الرئيسية">
+    <img src="screenshots/add-download.png" alt="إضافة تحميل جديد">
+    <img src="screenshots/floating-badge.png" alt="العلامة العائمة فوق فيديو">
+    <img src="screenshots/settings.png" alt="صفحة الإعدادات">
+    <img src="screenshots/history.png" alt="السجل والتوصيات">
+  </div>
+</section>
+
+<section class="install-steps">
+  <h2>كيفية التثبيت على لينكس (ديبين)</h2>
+  <ol>
+    <li>حمِّل ملف <code>odm-app_0.0.1_amd64.deb</code> من الروابط أعلاه.</li>
+    <li>افتح التيرمينال في مجلد التنزيلات.</li>
+    <li>نفذ الأمر: <code>sudo dpkg -i odm-app_0.0.1_amd64.deb</code></li>
+    <li>إذا ظهر خطأ في التبعيات،نفذ: <code>sudo apt-get install -f</code></li>
+    <li>شغّل البرنامج من قائمة التطبيقات أو عبر الأمر: <code>odm-app</code></li>
+  </ol>
+</section>
+
+<footer>
+  ODM 0.0.1 بيتا — GPL-3.0 —
+  <a href="https://github.com/Emadhamy/our-download-manager" style="color:#6366f1;">المستودع على GitHub</a>
+</footer>
+
+</body>
+</html>
